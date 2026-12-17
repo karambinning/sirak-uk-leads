@@ -1,0 +1,61 @@
+{
+ "complete": true,
+ "run_date": "16 December 2026",
+ "runtime": "about 2h 46m wall-clock (OSM download about 2.5h because the public mirrors rate-limit; website scan about 15 min; scoring seconds)",
+ "raw": 42035,
+ "after_floor": 20551,
+ "floor_removed": {
+  "brand_tag": 10379,
+  "chain_name": 792,
+  "social_or_aggregator": 1462,
+  "wholesale_name": 14,
+  "no_site": 5,
+  "low_price_food_name": 1108,
+  "multisite_domain": 2370,
+  "duplicate_domain": 1109
+ },
+ "capped": {
+  "capped_restaurant_bar": 4245
+ },
+ "crawled": 20551,
+ "scanned_ok": 14589,
+ "dead": 2854,
+ "blocked": 826,
+ "unreachable": 2282,
+ "no_signal_dropped": 5828,
+ "dup_name_city": 11,
+ "total": 8673,
+ "tiers": {
+  "Prime": 24,
+  "Qualified": 1134,
+  "Watch": 7515
+ },
+ "sectors": {
+  "Fitness & wellness": 1041,
+  "Beauty & spa": 584,
+  "Restaurants & bars": 2038,
+  "Fashion & retail": 1134,
+  "Hotels & stays": 1087,
+  "Jewellery & watches": 390,
+  "Real estate": 1224,
+  "Events & venues": 238,
+  "Premium home (kitchens, bathrooms, interiors)": 317,
+  "Law firms": 431,
+  "Home services & trades": 189
+ },
+ "regions": {
+  "Yorkshire": 428,
+  "East of England": 762,
+  "Scotland": 574,
+  "London": 2127,
+  "South East": 1446,
+  "North East": 286,
+  "South West": 928,
+  "West Midlands": 570,
+  "Wales": 382,
+  "North West": 732,
+  "Northern Ireland": 144,
+  "East Midlands": 294
+ },
+ "chunk": 500
+}

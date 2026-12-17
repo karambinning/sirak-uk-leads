@@ -1,0 +1,8 @@
+# Large raw working files: ignore everything in data/ except the per-chunk detail scripts
+data/*
+!data/detail/
+
+# Backups, caches and OS junk
+scripts/*.bak
+__pycache__/
+.DS_Store
