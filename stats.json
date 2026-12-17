@@ -24,38 +24,39 @@
  "unreachable": 2282,
  "no_signal_dropped": 5828,
  "dup_name_city": 11,
- "total": 8673,
+ "total": 8457,
  "tiers": {
-  "Prime": 24,
-  "Qualified": 1134,
-  "Watch": 7515
+  "Prime": 18,
+  "Qualified": 1104,
+  "Watch": 7335
  },
  "sectors": {
-  "Fitness & wellness": 1041,
-  "Beauty & spa": 584,
-  "Restaurants & bars": 2038,
-  "Fashion & retail": 1134,
-  "Hotels & stays": 1087,
-  "Jewellery & watches": 390,
-  "Real estate": 1224,
-  "Events & venues": 238,
-  "Premium home (kitchens, bathrooms, interiors)": 317,
-  "Law firms": 431,
-  "Home services & trades": 189
+  "Restaurants & bars": 1960,
+  "Real estate": 1215,
+  "Fashion & retail": 1105,
+  "Hotels & stays": 1040,
+  "Fitness & wellness": 1022,
+  "Beauty & spa": 560,
+  "Law firms": 429,
+  "Jewellery & watches": 388,
+  "Premium home (kitchens, bathrooms, interiors)": 314,
+  "Events & venues": 237,
+  "Home services & trades": 187
  },
  "regions": {
-  "Yorkshire": 428,
-  "East of England": 762,
-  "Scotland": 574,
-  "London": 2127,
-  "South East": 1446,
-  "North East": 286,
-  "South West": 928,
-  "West Midlands": 570,
-  "Wales": 382,
-  "North West": 732,
-  "Northern Ireland": 144,
-  "East Midlands": 294
+  "London": 2076,
+  "South East": 1407,
+  "South West": 900,
+  "East of England": 736,
+  "North West": 720,
+  "Scotland": 566,
+  "West Midlands": 563,
+  "Yorkshire": 422,
+  "Wales": 367,
+  "East Midlands": 283,
+  "North East": 278,
+  "Northern Ireland": 139
  },
- "chunk": 500
+ "chunk": 500,
+ "manual_removed": 293
 }

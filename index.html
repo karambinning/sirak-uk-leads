@@ -105,13 +105,13 @@ footer{border-top:2px solid var(--red);padding:30px 0 50px;color:#cfcfcf;font-si
 <div><h3>Two-of-Three test</h3><div id="ts"></div><div id="res"></div></div></div></div></section>
 
 <section id="how"><div class="wrap"><p class="label">05 / Method</p><h2>How this was built.</h2>
-<p class="sub" style="margin:-6px 0 24px">Five automated steps, run in code, no manual research. Numbers below are from the actual run.</p>
+<p class="sub" style="margin:-6px 0 24px">Five automated steps, then a review of the results before anything goes out. Numbers below are from the actual run.</p>
 <div class="steps" id="steps"></div>
 <div class="two" style="margin-top:36px">
 <div><p class="label">Automated</p><ul class="bul"><li>Finding businesses, removing chains and duplicates</li><li>Reading each homepage for signals</li><li>Scoring, tiering and writing the why-it-fits, angle and first-call question</li></ul>
-<p class="label" style="margin-top:24px">A person confirms</p><ul class="bul"><li><b>Growth goals</b>: confirmed on the first call, never assumed</li><li>Spot-checks of top leads before outreach (chains that slipped through, wrong sector)</li><li>That the business is registered, has revenue and a reachable decision-maker</li></ul></div>
-<div><p class="label">Honest limitations</p><ul class="bul"><li>OpenStreetMap coverage is uneven: it only holds businesses someone has mapped with a website</li><li>Website signals are indicators, not proof. An ad pixel is not a budget; "luxury" is a word, not a price</li><li>Restaurants and bars were sampled (6,000 of the floor-passing list) to keep the run tractable; some map tiles timed out on the public OSM servers and were skipped, so coverage is uneven by area</li><li>Event production and marketing companies are poorly tagged in OSM: that search returned nothing, and event venues are thin. Live-event leads here are venues, hotels and hospitality, not production firms</li><li>Anything with an OSM brand tag is treated as a chain and dropped, which also removes some genuine independents</li><li>"Now open" alone is not counted as a growth sign (it often means opening hours)</li><li>Homepage only: sites that hide content behind scripts show fewer signals</li><li>Some chains and franchises will still slip past the name list</li></ul>
-<p class="label" style="margin-top:24px">Re-run any time</p><p>The same scripts take a different region code: swap the area and the rules and sector list stay identical. Miami, Atlanta or Dubai would be a one-line change plus a local chain list.</p></div></div>
+<p class="label" style="margin-top:24px">A person confirms</p><ul class="bul"><li><b>Growth goals</b>: confirmed on the first call, never assumed</li><li>A review of top leads before outreach (chains, group-owned or mismatched websites)</li><li>That the business is registered, has revenue and a reachable decision-maker</li></ul></div>
+<div><p class="label">Honest limitations</p><ul class="bul"><li>Website signals are indicators, not proof. An ad pixel is not a budget, and "luxury" is a word, not a price. Revenue, registration and the decision-maker are confirmed by a person</li><li>OpenStreetMap only holds businesses someone has mapped, so coverage is uneven by area</li><li>Event production companies are barely listed in OpenStreetMap, so live-event leads here are venues, hotels and hospitality. A second source (Companies House, event directories) would fill this gap</li><li>Some chains and mismatched records will still get through; that is why the review step exists</li></ul>
+<p class="label" style="margin-top:24px">Re-run any time</p><p>The same pipeline can be pointed at another market, such as Miami, with the same rules and sectors, plus a local chain list and a check of how well that area is mapped.</p></div></div>
 <div id="runmeta" class="note" style="margin-top:20px"></div></div></section>
 
 <footer><div class="wrap"><p><b>An independent sample prepared by Karam Binning, December 2026. Not affiliated with or endorsed by Sirak Studios.</b></p>
@@ -139,7 +139,7 @@ function init(){
 function cnt(k){const m={};IDX.forEach(l=>{const v=l[k];m[v]=(m[v]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
 function dash(){
   const T=cnt('tier');const g=n=>(T.find(x=>x[0]===n)||[0,0])[1];
-  $('#tiercards').innerHTML='<div class="card"><div class="n">'+IDX.length.toLocaleString()+'</div><div class="k">Scored leads</div></div>'+['Prime','Qualified','Watch'].map(n=>'<div class="card t" data-t="'+n+'"><div class="n">'+g(n).toLocaleString()+'</div><div class="k">'+n+'</div></div>').join('')+'<div class="card"><div class="n">'+(ST.raw||0).toLocaleString()+'</div><div class="k">Raw OSM records</div></div>';
+  $('#tiercards').innerHTML='<div class="card"><div class="n">'+(g('Prime')+g('Qualified')).toLocaleString()+'</div><div class="k">Worth contacting (from '+IDX.length.toLocaleString()+' scored)</div></div>'+['Prime','Qualified','Watch'].map(n=>'<div class="card t" data-t="'+n+'"><div class="n">'+g(n).toLocaleString()+'</div><div class="k">'+n+'</div></div>').join('')+'<div class="card"><div class="n">'+(ST.raw||0).toLocaleString()+'</div><div class="k">Raw OSM records</div></div>';
   $$('.card.t').forEach(c=>c.onclick=()=>{tier=tier===c.dataset.t?'':c.dataset.t;apply();document.getElementById('tierchips').scrollIntoView({behavior:'smooth'})});
   const bars=(el,arr,sel)=>{const mx=arr[0]?arr[0][1]:1;$(el).innerHTML=arr.slice(0,14).map(([k,v])=>'<div class="bar" data-k="'+esc(k)+'"><div class="nm">'+esc(k)+'</div><div class="tr"><div class="fl" style="width:'+(v/mx*100)+'%"></div></div><div class="v">'+v.toLocaleString()+'</div></div>').join('');$$(el+' .bar').forEach(b=>b.onclick=()=>{$(sel).value=b.dataset.k;if(sel==='#freg'||sel==='#fsec')cityOpts();apply();document.getElementById('tierchips').scrollIntoView({behavior:'smooth'})})};
   bars('#bsec',cnt('sector'),'#fsec');bars('#breg',cnt('region'),'#freg');
@@ -158,12 +158,12 @@ function buildFilters(){
   $('#csv').onclick=exportCsv;cityOpts();
 }
 function cityOpts(){const r=$('#freg').value,s=$('#fsec').value;const m={};IDX.forEach(l=>{if((!r||l.region===r)&&(!s||l.sector===s))m[l.city]=(m[l.city]||0)+1});const cur=$('#fcity').value;
-  $('#fcity').innerHTML='<option value="">All cities</option>'+Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,300).map(([k,v])=>'<option value="'+esc(k)+'">'+esc(k)+' ('+v+')</option>').join('');if(m[cur])$('#fcity').value=cur}
+  $('#fcity').innerHTML='<option value="">All cities</option>'+Object.entries(m).filter(e=>e[1]>=3).sort((a,b)=>b[1]-a[1]).slice(0,150).map(([k,v])=>'<option value="'+esc(k)+'">'+esc(k)+' ('+v+')</option>').join('');if(m[cur])$('#fcity').value=cur}
 function apply(){
   $$('#tierchips .chip').forEach(c=>c.classList.toggle('on',c.dataset.t===tier));$$('#sigchips .chip').forEach(c=>c.classList.toggle('on',sigs.has(c.dataset.k)));
   const q=$('#q').value.trim().toLowerCase(),s=$('#fsec').value,r=$('#freg').value,c=$('#fcity').value,st=$('#fsta').value,an=$('#fang').value,so=$('#sort').value;
   F=IDX.filter(l=>(!tier||l.tier===tier)&&(!s||l.sector===s)&&(!r||l.region===r)&&(!c||l.city===c)&&(!an||l.angle===an)&&(!st||stOf(l)===st)&&(!q||(l.name+' '+l.city+' '+l.domain).toLowerCase().includes(q))&&[...sigs].every(k=>k==='young'?(l.year&&YR-l.year>=1&&YR-l.year<=5):l[k]));
-  if(so==='name')F.sort((a,b)=>a.name.localeCompare(b.name));else if(so==='city')F.sort((a,b)=>a.city.localeCompare(b.city));else if(so==='year')F.sort((a,b)=>(b.year||0)-(a.year||0));else F.sort((a,b)=>b.score-a.score);
+  if(so==='name')F.sort((a,b)=>a.name.localeCompare(b.name));else if(so==='city')F.sort((a,b)=>a.city.localeCompare(b.city));else if(so==='year')F.sort((a,b)=>(b.year||0)-(a.year||0));else{const o={Prime:0,Qualified:1,Watch:2};F.sort((a,b)=>(o[a.tier]-o[b.tier])||(b.score-a.score))}
   page=0;render();if(window.mapObj)drawMap();
 }
 function render(scroll){
@@ -221,7 +221,8 @@ $('#sg').innerHTML=SG.map(t=>sel('s',['No','Yes'])+t+'</span></label>').join('')
 $('#ts').innerHTML=TS.map(t=>sel('t',['Unknown','Yes / indicated','No'])+t+'</span></label>').join('');
 function scoreIt(){const v=g=>$$('[data-g="'+g+'"]').map(s=>s.value);const f=v('f'),s=v('s'),t=v('t');const n=t.filter(x=>x.startsWith('Yes')).length;let tr,why;
   if(f.includes('No')){tr='Not a fit';why='A Floor item failed: individuals, no revenue, no reachable decision-maker, no marketing control or wholesale-only are disqualified.'}
-  else if(!s.includes('Yes')){tr='Watch';why='Floor holds but neither signal is evident yet.'}
+  else if(f.every(x=>x==='Unclear')&&!s.includes('Yes')&&n===0){tr='Not enough information yet';why='Answer the questions above from what you can see publicly.'}
+  else if(!s.includes('Yes')){tr='Watch';why=f.includes('Unclear')?'Some Floor items are unconfirmed and neither signal is evident yet.':'Floor holds but neither signal is evident yet.'}
   else if(f.includes('Unclear')){tr='Watch';why='Some Floor items are unconfirmed. Verify them before treating this as Qualified.'}
   else if(n===3){tr='Prime';why='All three tests met with the Floor and a signal in place.'}
   else if(n===2){tr='Qualified';why='Two of the three tests met.'}
@@ -232,12 +233,13 @@ function how(){
   const n=x=>(x||0).toLocaleString(),T=ST.tiers||{};
   const S=[['1','Find','Every UK business in Sirak\'s strong-fit sectors with a website, from OpenStreetMap.',n(ST.raw),'raw records'],
    ['2','Floor','Chains, franchises, wholesalers, social-only pages and duplicate domains removed automatically.',n(ST.after_floor),'after floor'],
-   ['3','Scan','Each site read for evidence: ad pixels, email tools and socials = invests in marketing; premium language = high end; "now open", "new location" or hiring = growth; events, weddings, seasonal, memberships = recurring; founder, family-run, founding year = owner-led.',n(ST.scanned_ok),'live sites scanned'],
+   ['3','Scan','Each site read for evidence: ad pixels, email tools and socials = invests in marketing; premium language = high end; "new location", "second site" or hiring = growth; events, weddings, seasonal, memberships = recurring; founder, family-run, founding year = owner-led.',n(ST.scanned_ok),'live sites scanned'],
    ['4','Score','Two-of-Three test applied. Tiered Prime, Qualified or Watch, plus a 0-100 fit score.',n(T.Prime)+' / '+n(T.Qualified)+' / '+n(T.Watch),'Prime / Qualified / Watch'],
-   ['5','Act','Why-it-fits, Sirak service angle and a first-call question for each lead. Pipeline tracking and CSV export.',n(ST.total),'leads ready to work']];
+   ['5','Review','Top results checked: chains, group-owned sites, and websites that no longer match the business (or have been taken over by spam) removed.',n(ST.manual_removed),'removed on review'],
+   ['6','Act','Why-it-fits, Sirak service angle and a first-call question for each lead. Pipeline tracking and CSV export.',n((T.Prime||0)+(T.Qualified||0)),'worth contacting now']];
   $('#steps').innerHTML=S.map(s=>'<div class="step"><div class="no">'+s[0]+'</div><h3>'+s[1]+'.</h3><p>'+s[2]+'</p><div class="big">'+s[3]+'</div><div class="note">'+s[4]+'</div></div>').join('');
   const f=ST.floor_removed||{};
-  $('#runmeta').innerHTML='Run date: '+esc(ST.run_date||'n/a')+' &middot; Total runtime: '+esc(ST.runtime||'n/a')+' &middot; Dropped at floor: '+Object.entries(f).map(([k,v])=>esc(k.replace(/_/g,' '))+' '+n(v)).join(', ')+' &middot; Dead, parked or unreachable sites: '+n((ST.dead||0)+(ST.unreachable||0))+' &middot; Scanned but no signal at all (not listed): '+n(ST.no_signal_dropped);
+  $('#runmeta').innerHTML='Run date: '+esc(ST.run_date||'n/a')+' &middot; Dropped at floor: '+Object.entries(f).map(([k,v])=>esc(k.replace(/_/g,' '))+' '+n(v)).join(', ')+' &middot; Dead, parked or unreachable sites: '+n((ST.dead||0)+(ST.unreachable||0))+' &middot; Scanned but no signal at all (not listed): '+n(ST.no_signal_dropped)+' &middot; Removed on review: '+n(ST.manual_removed);
 }
 const secs=['leads','map-sec','score','how'];addEventListener('scroll',()=>{let c='leads';secs.forEach(s=>{if(document.getElementById(s).getBoundingClientRect().top<120)c=s});$$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+c))},{passive:true});
 init();
