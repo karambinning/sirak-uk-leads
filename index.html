@@ -2,85 +2,245 @@
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UK Lead Generation Sample for Sirak Studios</title>
 <meta name="description" content="An independent sample UK lead-generation tool prepared by Karam Binning. Not affiliated with or endorsed by Sirak Studios.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap" onerror="this.remove()">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" onerror="this.remove()">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-:root{--bg:#0a0a0a;--panel:#111;--line:#262626;--red:#e10600;--tx:#fff;--mut:#9a9a9a;--ok:#3ddc84;--amb:#f5b301}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--tx);font:300 16px/1.6 Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
-h1,h2,h3,.disp{font-family:Anton,Oswald,Impact,"Arial Narrow Bold","Arial Narrow",sans-serif;font-stretch:condensed;text-transform:uppercase;font-weight:400;letter-spacing:.01em;line-height:1;margin:0}
+:root{--bg:#000;--panel:#0d0d0d;--line:#262626;--red:#e10600;--tx:#fff;--mut:#8f8f8f;--ok:#3ddc84;--amb:#f5b301;--disp:Anton,Oswald,Impact,"Arial Narrow Bold","Arial Narrow",sans-serif;--pad:clamp(20px,5vw,72px);--ez:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--tx);font:300 16px/1.6 Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%;overflow-x:hidden}
+h1,h2,h3,.disp{font-family:var(--disp);font-stretch:condensed;text-transform:uppercase;font-weight:400;letter-spacing:.01em;line-height:.95;margin:0}
 a{color:#fff;text-decoration-color:var(--red);text-underline-offset:3px}a:hover{color:var(--red)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-.label{color:var(--red);font:500 12px/1 Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;margin:0 0 14px}
-h2{font-size:clamp(34px,6vw,64px);padding-bottom:14px;border-bottom:2px solid var(--red);margin-bottom:26px}
-h3{font-size:22px;margin-bottom:10px}
-section{padding:56px 0}
+.red{color:var(--red)}
+section{position:relative}
+main>section:not(#s-title){z-index:1;background:var(--bg)}
+.pad{padding:clamp(80px,14vh,150px) var(--pad)}
+.in-w{width:100%;max-width:1360px;margin:0 auto}
+.lab{color:var(--mut);font:500 12px/1 Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;margin:0 0 clamp(14px,2.4vh,26px)}
+.lab b{color:var(--red);font-weight:700;margin-right:.9em}
+h2.big{font-size:clamp(52px,10vw,170px);margin-bottom:clamp(18px,3.4vh,40px)}
+h2.mid{font-size:clamp(42px,7vw,116px);margin-bottom:clamp(14px,2.6vh,30px)}
+h2.sx{font-size:clamp(36px,5vw,80px);margin-bottom:clamp(12px,2vh,24px)}
+.lead{color:#cfcfcf;font-size:clamp(16px,1.5vw,22px);line-height:1.5;max-width:780px;margin:0}
+.note{color:var(--mut);font-size:13px}.err{border:1px solid var(--red);padding:16px;margin:20px 0}
 .bul{list-style:none;padding:0;margin:0}.bul li{padding-left:20px;position:relative;margin:7px 0}.bul li:before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;background:var(--red)}
-header.top{padding:28px 0 8px}
-.nav{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(10,10,10,.96);z-index:20;padding:10px 0}
-.nav a{font:500 12px Arial;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;padding:9px 14px;border:1px solid var(--line)}
-.nav a:hover,.nav a.on{border-color:var(--red);color:#fff;background:#1a0504}
-h1{font-size:clamp(64px,15vw,168px);margin:6px 0 4px}
-.disc{border:1px solid var(--red);padding:14px 18px;margin:20px 0 0;font-size:15px;font-weight:400;max-width:820px}
-.sub{color:#cfcfcf;max-width:760px;margin-top:18px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.card{border:1px solid var(--line);background:var(--panel);padding:16px}
-.card .n{font-family:Anton,Oswald,Impact,sans-serif;font-stretch:condensed;font-size:44px;line-height:1}
-.card .k{color:var(--mut);font:500 11px Arial;letter-spacing:.18em;text-transform:uppercase;margin-top:6px}
-.card.t{cursor:pointer}.card.t:hover{border-color:var(--red)}
-.bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:26px;margin-top:24px}
-.bar{display:grid;grid-template-columns:130px 1fr 52px;gap:8px;align-items:center;font-size:13px;cursor:pointer;margin:5px 0}
-.bar:hover .nm{color:var(--red)}.bar .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar .tr{background:#1a1a1a;height:8px}.bar .fl{background:var(--red);height:8px}.bar .v{text-align:right;color:var(--mut)}
-.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:18px 0}
-input,select,textarea,button{font:inherit;color:#fff;background:#141414;border:1px solid #333;padding:10px 12px;border-radius:0;min-width:0}
+.disc{border:1px solid var(--red);padding:12px 16px;margin:0;font-size:14px;font-weight:400;max-width:640px;line-height:1.45}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(20px,3vw,48px)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:clamp(20px,3vw,44px)}
+.rule{border-top:1px solid #333;padding-top:16px}
+.rule h3{font-size:clamp(24px,2.4vw,38px);margin-bottom:12px}.rule li{font-size:15px;color:#d0d0d0}
+/* chrome */
+#prog{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(0);z-index:60}
+.chrome{position:fixed;z-index:60;pointer-events:none;font:500 11px/1 Arial,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--mut);mix-blend-mode:difference}
+.c-tl{top:22px;left:var(--pad);color:#fff}.c-tr{top:22px;right:var(--pad);display:flex;gap:18px;color:#fff}
+.c-tr b{font-weight:500;color:#fff;min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
+.totop{position:fixed;right:var(--pad);bottom:22px;z-index:60;border:1px solid #333;background:rgba(0,0,0,.7);color:#fff;font:500 11px Arial;letter-spacing:.22em;text-transform:uppercase;padding:10px 14px;text-decoration:none;opacity:0;pointer-events:none;transition:opacity .3s}
+.totop.show{opacity:1;pointer-events:auto}.totop:hover{border-color:var(--red);color:#fff}
+@media(max-width:640px){.c-tl{display:none}.c-tr{left:var(--pad);justify-content:space-between}}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ez),transform .9s var(--ez);transition-delay:calc(var(--d,0)*90ms)}
+.js .rv.in{opacity:1;transform:none}
+.mk .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.js .mk .ln>span{display:block;transform:translateY(108%);transition:transform 1.05s var(--ez);transition-delay:calc(var(--i,0)*.11s + var(--d,0)*.09s)}
+.js .mk.in .ln>span{transform:none}
+/* hero */
+#s-title{position:sticky;top:0;height:100vh;height:100svh;z-index:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) clamp(60px,11vh,110px);background:radial-gradient(110% 70% at 85% 0%,#220300 0%,#000 62%)}
+#s-title .hh{will-change:transform,opacity}
+#s-title h1{font-size:clamp(96px,27vw,440px);line-height:.8;letter-spacing:-.005em;margin:0 0 clamp(18px,3vh,36px) -.03em;transform-origin:left bottom}
+#s-title h1 em{font-style:normal;color:var(--red)}
+.t-sub{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
+.t-sub .disp{font-size:clamp(22px,3vw,44px);line-height:1.02}
+.t-sub .lead{font-size:clamp(14px,1.15vw,17px);color:#bdbdbd;margin-top:14px}
+.cue{position:absolute;right:var(--pad);bottom:22px;display:flex;align-items:center;gap:12px;font:500 11px Arial;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+.cue i{display:block;width:1px;height:46px;background:linear-gradient(#fff,transparent);animation:cue 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@media(max-width:760px){.t-sub{grid-template-columns:1fr}.cue{display:none}}
+/* pinned stage */
+.pinwrap{height:calc(var(--k,3)*100vh);height:calc(var(--k,3)*100svh)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:clamp(70px,10vh,100px) var(--pad) clamp(40px,6vh,70px)}
+/* statement */
+.words{font-family:var(--disp);font-stretch:condensed;text-transform:uppercase;font-size:clamp(32px,5.6vw,92px);line-height:1.02;max-width:1250px}
+.words span{opacity:.14;transition:opacity .25s linear;display:inline-block;margin-right:.24em}
+.words span.on{opacity:1}.words span.on.hl{color:var(--red)}
+/* gap */
+.gapnum{font-family:var(--disp);font-stretch:condensed;font-size:clamp(90px,22vw,380px);line-height:.85;font-variant-numeric:tabular-nums;margin:0 0 clamp(10px,2vh,22px) -.02em}
+.gapb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:clamp(14px,2.4vw,36px);margin-top:clamp(14px,3vh,34px)}
+.gapb div{border-top:1px solid #333;padding-top:12px;font-size:clamp(14px,1.2vw,18px);color:#d0d0d0;line-height:1.45;opacity:.12;transform:translateY(24px);transition:opacity .6s var(--ez),transform .6s var(--ez)}
+.gapb div.on{opacity:1;transform:none}
+/* pipeline */
+#steps{display:grid;flex:1;min-height:0;margin-top:clamp(6px,2vh,24px);position:relative}
+.pstep{grid-area:1/1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(16px,4vw,64px);align-items:center;opacity:0;transform:translateY(60px);transition:opacity .6s var(--ez),transform .7s var(--ez);pointer-events:none}
+.pstep.on{opacity:1;transform:none;pointer-events:auto}.pstep.past{transform:translateY(-60px)}
+.pstep .no{font-family:var(--disp);font-stretch:condensed;font-size:clamp(150px,34vw,560px);line-height:.8;color:transparent;-webkit-text-stroke:2px var(--red)}
+.pstep h3{font-size:clamp(48px,7vw,120px);margin:0 0 clamp(8px,2vh,22px)}
+.pstep p{font-size:clamp(14px,1.3vw,19px);color:#cfcfcf;line-height:1.5;margin:0 0 clamp(8px,2vh,22px);max-width:640px}
+.pstep .bigv{font-family:var(--disp);font-stretch:condensed;font-size:clamp(40px,6vw,100px);line-height:1;color:var(--red)}
+.pstep .note{margin-top:6px;letter-spacing:.2em;text-transform:uppercase;font-size:11px}
+.rail{display:flex;gap:6px;margin-top:10px}.rail i{flex:1;height:3px;background:#222;position:relative;overflow:hidden}.rail i:after{content:"";position:absolute;inset:0;background:var(--red);transform:scaleX(var(--f,0));transform-origin:left}
+.runmeta{padding:0 var(--pad) clamp(30px,6vh,70px)}
+@media(max-width:760px){.pstep{grid-template-columns:1fr;align-content:center;gap:0}.pstep .no{font-size:clamp(90px,34vw,160px);margin-bottom:4px}.pstep h3{font-size:clamp(44px,15vw,70px)}}
+/* outcome */
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #333;margin-bottom:clamp(30px,6vh,70px)}
+.card{padding:clamp(14px,2.4vh,26px) clamp(10px,1.2vw,22px) 0 0}
+.card .n{font-family:var(--disp);font-stretch:condensed;font-size:clamp(46px,7.4vw,128px);line-height:.95;font-variant-numeric:tabular-nums}
+.card .k{color:var(--mut);font:500 11px/1.4 Arial;letter-spacing:.2em;text-transform:uppercase;margin-top:8px}
+.card.t{cursor:pointer}.card.t:hover .n,.card.t:hover .k{color:var(--red)}.card.hero .n{color:var(--red)}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.card{padding-bottom:12px}}
+.bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:clamp(24px,4vw,64px)}
+.bar{display:grid;grid-template-columns:clamp(110px,14vw,230px) 1fr 46px;gap:10px;align-items:center;font-size:13px;cursor:pointer;margin:6px 0}
+.bar:hover .nm{color:var(--red)}.bar .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar .tr{background:#161616;height:7px}.bar .fl{background:var(--red);height:7px;transform-origin:left;transition:transform 1.2s var(--ez);transition-delay:calc(var(--i,0)*70ms + .25s)}
+.js .bar .fl{transform:scaleX(0)}.js .in .bar .fl{transform:none}.bar .v{text-align:right;color:var(--mut)}
+@media(max-width:760px){.bar{grid-template-columns:100px 1fr 44px}}
+/* band */
+.band{overflow:hidden;white-space:nowrap;padding:clamp(40px,8vh,90px) 0;background:var(--bg);border-top:1px solid #151515;border-bottom:1px solid #151515}
+.band .t{display:inline-block;will-change:transform}
+.band.a .t{font-family:var(--disp);font-stretch:condensed;text-transform:uppercase;font-size:clamp(130px,30vw,500px);line-height:.9}
+.band .sep{display:inline-block;width:.1em;height:.1em;background:var(--red);margin:0 .3em}
+.band.b{padding-top:0;border-top:0}
+.band.b .t{font-family:var(--disp);font-stretch:condensed;text-transform:uppercase;font-size:clamp(34px,5.4vw,84px);line-height:1.1;color:transparent;-webkit-text-stroke:1px #fff}
+.band.b button{all:unset;cursor:pointer;padding:0 .3em}.band.b button:hover,.band.b button:focus-visible{color:var(--red);-webkit-text-stroke-color:var(--red)}
+.band.b .sp{color:var(--red);-webkit-text-stroke:0;padding:0 .2em}
+/* horizontal prime */
+#ptrack{display:flex;gap:clamp(14px,2vw,28px);width:max-content;padding:0 var(--pad);will-change:transform;align-items:stretch}
+.hstage{justify-content:center;padding-left:0;padding-right:0}
+.hstage .hh{padding:0 var(--pad);margin-bottom:clamp(14px,3vh,34px)}
+.pc{width:clamp(280px,30vw,440px);flex:none;border:1px solid #2a2a2a;background:linear-gradient(#101010,#050505);padding:clamp(16px,2vw,28px);display:flex;flex-direction:column;cursor:pointer;min-height:clamp(320px,52vh,520px);position:relative}
+.pc:hover,.pc:focus-visible{border-color:var(--red);outline:0}
+.pc .pcn{font:500 11px Arial;letter-spacing:.3em;color:var(--mut)}
+.pc .pcs{font-family:var(--disp);font-stretch:condensed;font-size:clamp(60px,6vw,96px);line-height:1;color:var(--red);margin:10px 0 6px}.pc .pcs small{font-size:.32em;color:var(--mut);margin-left:4px}
+.pc h3{font-size:clamp(26px,2.4vw,38px);margin-bottom:6px;line-height:1}
+.pc .pcm{color:var(--mut);font-size:13px;margin:0 0 12px}
+.pc .pcw{font-size:14px;color:#d0d0d0;line-height:1.45;margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.pc .pca{margin-top:auto;border-left:3px solid var(--red);padding-left:10px;font-size:13px;color:#fff}.pc .pcg{margin-top:12px;font:500 11px Arial;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.pc.end{justify-content:center;align-items:flex-start;background:var(--red);border-color:var(--red)}.pc.end h3{font-size:clamp(40px,4.4vw,72px)}.pc.end .pcg{color:#fff}
+@media(max-width:760px){.pc{width:78vw}}
+/* explore */
+.ex-head{display:flex;align-items:baseline;gap:clamp(16px,3vw,48px);flex-wrap:wrap}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:8px;margin:10px 0}
+input,select,textarea,button{font:inherit;color:#fff;background:#0f0f0f;border:1px solid #333;padding:10px 12px;border-radius:0;min-width:0}
 input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
-button{cursor:pointer;font:500 12px Arial;letter-spacing:.14em;text-transform:uppercase}button:hover{border-color:var(--red)}button.red{background:var(--red);border-color:var(--red)}button.red:hover{background:#b30500}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.chip{border:1px solid #333;padding:7px 12px;font:500 11px Arial;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;user-select:none}.chip.on{background:var(--red);border-color:var(--red)}
-.row{display:grid;grid-template-columns:54px minmax(0,2.2fr) minmax(0,1.3fr) 96px 130px;gap:12px;align-items:center;padding:12px 10px;border-bottom:1px solid var(--line);cursor:pointer}
-.row:hover{background:#151515}.row.hd{cursor:default;color:var(--mut);font:500 11px Arial;letter-spacing:.16em;text-transform:uppercase;border-bottom:2px solid var(--red)}.row.hd:hover{background:none}
-.sc{font-family:Anton,Oswald,Impact,sans-serif;font-stretch:condensed;font-size:26px;text-align:center}
+button{cursor:pointer;font:500 12px Arial;letter-spacing:.14em;text-transform:uppercase}button:hover{border-color:var(--red)}button.red{background:var(--red);border-color:var(--red);color:#fff}button.red:hover{background:#b30500}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.chiprow{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+.chip{border:1px solid #333;padding:7px 12px;font:500 11px Arial;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;user-select:none}.chip:hover{border-color:#777}.chip.on{background:var(--red);border-color:var(--red)}
+.pager{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:12px 0;flex-wrap:wrap}
+.listwrap{border-top:1px solid #333}
+#list{max-height:min(62vh,640px);overflow-y:auto;overscroll-behavior:contain;scrollbar-color:var(--red) #111;scrollbar-width:thin}
+#list::-webkit-scrollbar{width:6px}#list::-webkit-scrollbar-thumb{background:var(--red)}#list::-webkit-scrollbar-track{background:#111}
+.row{display:grid;grid-template-columns:54px minmax(0,2.2fr) minmax(0,1.3fr) 96px 130px;gap:12px;align-items:center;padding:11px 10px;border-bottom:1px solid #1a1a1a;cursor:pointer}
+.row:hover{background:#121212}.row.hd{cursor:default;color:var(--mut);font:500 11px Arial;letter-spacing:.16em;text-transform:uppercase;border-bottom:2px solid var(--red)}.row.hd:hover{background:none}
+.sc{font-family:var(--disp);font-stretch:condensed;font-size:26px;text-align:center}
 .nmx{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sm{color:var(--mut);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tier{display:inline-block;font:700 11px Arial;letter-spacing:.14em;text-transform:uppercase;padding:4px 8px;border:1px solid}
 .tier.Prime{background:var(--red);border-color:var(--red)}.tier.Qualified{border-color:#fff}.tier.Watch{border-color:#555;color:#aaa}
 .dots{display:inline-flex;gap:4px}.dots i{width:9px;height:9px;border:1px solid #555;display:inline-block}.dots i.on{background:var(--red);border-color:var(--red)}
-.pager{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:16px 0;flex-wrap:wrap}
-.drawer{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;display:none}.drawer.open{display:block}
-.panel{position:absolute;right:0;top:0;bottom:0;width:min(720px,100%);background:#0d0d0d;border-left:2px solid var(--red);overflow:auto;padding:26px 24px 60px}
+@media(max-width:760px){.row{grid-template-columns:44px 1fr 90px;gap:8px}.row .c3,.row .c5{display:none}}
+/* drawer */
+.drawer{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:100;display:none}.drawer.open{display:block}
+.panel{position:absolute;right:0;top:0;bottom:0;width:min(720px,100%);background:#0b0b0b;border-left:2px solid var(--red);overflow:auto;padding:26px 24px 60px}
+.panel h2{font-size:46px;margin:6px 0 14px}.panel .label{color:var(--red);font:500 12px/1 Arial;letter-spacing:.2em;text-transform:uppercase;margin:0 0 14px}
 .crit{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
 .crit .m{font:700 18px Arial}.m.y{color:var(--ok)}.m.n{color:#777}.m.c{color:var(--amb)}
 .kv{color:var(--mut);font:500 11px Arial;letter-spacing:.16em;text-transform:uppercase;margin:20px 0 6px}
 .box{border-left:3px solid var(--red);background:#141414;padding:12px 14px;margin:8px 0}
-#map{height:520px;border:1px solid var(--line);background:#111}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border:1px solid var(--line)}
-.step{padding:20px 18px;border-right:1px solid var(--line);background:var(--panel)}
-.step .no{font-family:Anton,Oswald,Impact,sans-serif;font-stretch:condensed;font-size:56px;color:var(--red);line-height:1}
-.step h3{margin:6px 0 8px;font-size:28px}.step .big{font-family:Anton,Oswald,Impact,sans-serif;font-stretch:condensed;font-size:30px;margin-top:10px}.step p{font-size:14px;margin:6px 0}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
-.sc-grid label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #1d1d1d}
+/* map, score */
+#map{height:clamp(340px,60vh,640px);border:1px solid var(--line);background:#111}
+.sc-grid h3{font-size:clamp(22px,2vw,30px);margin-bottom:6px}
+.sc-grid label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #1a1a1a;font-size:14px;line-height:1.4}
 .sc-grid select{width:120px;flex:none;padding:6px}
-#res{border:2px solid var(--red);padding:20px;margin-top:18px}#res .disp{font-size:56px}
-footer{border-top:2px solid var(--red);padding:30px 0 50px;color:#cfcfcf;font-size:14px;margin-top:30px}
-.note{color:var(--mut);font-size:13px}.err{border:1px solid var(--red);padding:16px;margin:20px 0}
-@media(max-width:760px){.row{grid-template-columns:44px 1fr 90px;gap:8px}.row .c3,.row .c5{display:none}.bar{grid-template-columns:100px 1fr 44px}.step{border-right:0;border-bottom:1px solid var(--line)}}
+#res{border:2px solid var(--red);padding:18px 22px;margin-top:16px}#res .disp{font-size:clamp(44px,5vw,72px)}#res p{margin:6px 0}
+#res .label{color:var(--red);font:500 12px/1 Arial;letter-spacing:.2em;text-transform:uppercase;margin:0 0 8px}
+.end-foot{margin-top:clamp(30px,6vh,70px);border-top:2px solid var(--red);padding-top:20px;color:#cfcfcf;font-size:14px;display:grid;gap:6px}.end-foot p{margin:0}
+/* reduced motion + no-JS fallbacks */
+@media (prefers-reduced-motion:reduce){
+ .js .rv,.js .mk .ln>span,.js .bar .fl,.gapb div,.words span{opacity:1;transform:none;transition:none}
+ .words span{opacity:1}.cue i{animation:none}
+ #s-title{position:relative}.pinwrap{height:auto!important}.stage{position:static;height:auto;min-height:0}
+ #steps{display:block}.pstep{opacity:1;transform:none;margin:34px 0;pointer-events:auto}.rail{display:none}
+ #ptrack{width:auto;overflow-x:auto;padding-bottom:16px}
+}
 </style></head><body>
-<div class="wrap"><header class="top">
-<p class="label">Independent sample &nbsp;/&nbsp; United Kingdom</p>
-<p class="disp" style="font-size:clamp(18px,3vw,28px);color:#cfcfcf">UK Lead Generation Sample for Sirak Studios</p>
-<h1>UK leads.</h1>
-<p class="disc"><b>An independent sample prepared by Karam Binning, December 2026. Not affiliated with or endorsed by Sirak Studios.</b></p>
-<p class="sub">A working lead-generation tool, built as if Sirak already operated in the UK. It finds UK businesses in Sirak's strong-fit sectors, removes chains, reads each business's own website for evidence, and scores them against the Ideal Customer Profile. Open any lead for the evidence, the suggested Sirak service and a first-call question.</p>
-</header>
-<nav class="nav" id="nav"><a href="#leads" class="on">Leads</a><a href="#map-sec">Map</a><a href="#score">Score a business</a><a href="#how">How this was built</a></nav></div>
 
-<section id="leads"><div class="wrap">
-<p class="label">01 / Dashboard</p><h2>The pipeline.</h2>
+<div id="prog"></div>
+<div class="chrome c-tl">UK Leads &nbsp;/&nbsp; Independent sample</div>
+<div class="chrome c-tr"><span id="secname">Intro</span><b id="secpct">0%</b></div>
+<a class="totop" id="totop" href="#s-title">&uarr; Back to the start</a>
+
+<main id="deck">
+
+<!-- 1 INTRO -->
+<section id="s-title" data-name="Intro"><div class="hh" id="hero">
+<p class="lab rv in"><b>00</b>Independent sample &nbsp;/&nbsp; United Kingdom</p>
+<h1 class="mk" id="h1"><span class="ln"><span>UK leads<em>.</em></span></span></h1>
+<div class="t-sub">
+<div class="rv" style="--d:3"><div class="disp">UK Lead Generation Sample for Sirak Studios</div>
+<p class="lead">A working lead-generation tool, built as if Sirak already operated in the UK. It finds UK businesses in Sirak's strong-fit sectors, removes chains, reads each business's own website for evidence, and scores them against the Ideal Customer Profile.</p></div>
+<p class="disc rv" style="--d:4"><b>An independent sample prepared by Karam Binning, December 2026. Not affiliated with or endorsed by Sirak Studios.</b></p>
+</div></div>
+<div class="cue"><span>Scroll</span><i></i></div></section>
+
+<!-- 2 CONTEXT -->
+<section id="s-context" data-name="Context">
+<div class="pinwrap" style="--k:2.6" id="stmt"><div class="stage"><div class="in-w">
+<p class="lab rv"><b>01</b>Context</p>
+<p class="words" id="words" data-hl="independent,owner-led,high-value,growing,high,brand">Sirak Studios is a Miami brand agency. If it operated in the UK, its best first calls would go to independent, owner-led, consumer-facing businesses in high-value sectors that are growing, sell at the high end, and already invest in their brand.</p>
+</div></div></div>
+<div class="pad" style="padding-top:0"><div class="in-w">
+<p class="lab rv"><b>01</b>The Ideal Customer Profile</p>
+<h2 class="mid mk" style="margin-bottom:clamp(20px,4vh,44px)"><span class="ln"><span>Three tests<span class="red">.</span></span></span></h2>
+<div class="three">
+<div class="rule rv" style="--d:1"><p class="lab" style="margin-bottom:10px">The Floor</p><h3>All must hold</h3><ul class="bul"><li>A registered business, with real revenue</li><li>A reachable decision-maker</li><li>Controls its own website and marketing</li><li>Sells directly to end customers</li></ul></div>
+<div class="rule rv" style="--d:2"><p class="lab" style="margin-bottom:10px">Two signals</p><h3>At least one</h3><ul class="bul"><li>Sizeable one-off job or retainer potential</li><li>A recurring need: annual event, seasonal campaign, repeat operation to systemise</li></ul></div>
+<div class="rule rv" style="--d:3"><p class="lab" style="margin-bottom:10px">Two-of-Three test</p><h3>Two of these</h3><ul class="bul"><li>A. A growth goal</li><li>B. Sells at the high end on price and quality</li><li>C. Already invests in brand and marketing</li></ul></div>
+</div></div></div></section>
+
+<!-- 3 GAP -->
+<section id="s-gap" data-name="The gap"><div class="pinwrap" style="--k:2.8" id="gap"><div class="stage"><div class="in-w">
+<p class="lab rv"><b>02</b>The gap</p>
+<div class="gapnum" id="gapraw">0</div>
+<p class="lab" style="margin:0">Raw UK business records to sift through by hand</p>
+<div class="gapb" id="gapb">
+<div>Finding qualified UK independents by hand is slow: every business means opening a website and hunting for evidence of growth, premium positioning and marketing spend.</div>
+<div>Sirak has no lead-generation or AI role on the team, so nobody owns this work.</div>
+<div>The UK is a market Sirak does not operate in yet, so there is no existing list to start from.</div>
+</div></div></div></div></section>
+
+<!-- 4 SOLUTION -->
+<section id="s-how" data-name="The solution"><div class="pinwrap" style="--k:6.4" id="pipe"><div class="stage">
+<div><p class="lab" style="margin-bottom:8px"><b>03</b>The engineered solution</p>
+<h2 class="sx mk" style="margin:0"><span class="ln"><span>Six steps. One pipeline<span class="red">.</span></span></span></h2></div>
+<div id="steps"></div>
+<div class="rail" id="rail"></div>
+</div></div>
+<div class="runmeta note" id="runmeta"></div></section>
+
+<!-- 5 OUTCOME -->
+<section id="s-outcome" data-name="The outcome" class="pad"><div class="in-w">
+<p class="lab rv"><b>04</b>The outcome</p>
+<h2 class="mid mk" style="margin-bottom:clamp(20px,4vh,44px)"><span class="ln"><span>Worth a call<span class="red">.</span></span></span></h2>
 <div id="loaderr"></div>
-<div class="cards" id="tiercards"></div>
-<div class="bars"><div><p class="label">By sector</p><div id="bsec"></div></div><div><p class="label">By region</p><div id="breg"></div></div></div>
+<div class="cards rv" id="tiercards"></div>
+<div class="bars rv" id="barsw"><div><p class="lab" style="margin-bottom:10px">By sector &mdash; click to explore</p><div id="bsec"></div></div><div><p class="lab" style="margin-bottom:10px">By region &mdash; click to explore</p><div id="breg"></div></div></div>
+</div></section>
 
-<p class="label" style="margin-top:46px">02 / Explore</p><h2>Find leads.</h2>
-<div class="chips" id="tierchips"></div>
-<div class="filters">
+<!-- 6 BAND -->
+<section id="s-band" data-name="Prime"><div class="band a" aria-hidden="true"><div class="t" id="bandA"></div></div>
+<div class="band b"><div class="t" id="bandB"></div></div></section>
+
+<!-- 7 PRIME HORIZONTAL -->
+<section id="s-prime" data-name="Prime leads"><div class="pinwrap" id="hwrap" style="--k:3"><div class="stage hstage">
+<div class="hh"><p class="lab" style="margin-bottom:8px"><b>05</b>The Prime leads</p><h2 class="sx mk" style="margin:0"><span class="ln"><span>All three tests met<span class="red">.</span></span></span></h2></div>
+<div id="ptrack"></div>
+</div></div></section>
+
+<!-- 8 EXPLORE -->
+<section id="explore" data-name="Explore" class="pad"><div class="in-w">
+<div class="ex-head"><p class="lab rv" style="margin:0"><b>06</b>Explore</p></div>
+<h2 class="mid mk"><span class="ln"><span>Find leads<span class="red">.</span></span></span></h2>
+<div class="chiprow rv"><div class="chips" id="tierchips"></div><div class="chips" id="sigchips"></div></div>
+<div class="filters rv">
 <input id="q" type="search" placeholder="Search name, city or domain" aria-label="Search">
 <select id="fsec" aria-label="Sector"></select><select id="freg" aria-label="Region"></select>
 <select id="fcity" aria-label="City"><option value="">All cities</option></select>
@@ -88,40 +248,103 @@ footer{border-top:2px solid var(--red);padding:30px 0 50px;color:#cfcfcf;font-si
 <select id="fang" aria-label="Sirak angle"></select>
 <select id="sort" aria-label="Sort"><option value="score">Sort: fit score</option><option value="name">Sort: name</option><option value="city">Sort: city</option><option value="year">Sort: newest founded</option></select>
 </div>
-<div class="chips" id="sigchips"></div>
-<div class="pager"><div id="count" class="note"></div><div><button id="csv" class="red">Export filtered CSV</button> <button id="reset">Reset filters</button></div></div>
+<div class="pager rv"><div id="count" class="note"></div><div><button id="csv" class="red">Export filtered CSV</button> <button id="reset">Reset filters</button></div></div>
+<div class="listwrap rv">
 <div class="row hd"><div>Fit</div><div>Business</div><div class="c3">Sector / place</div><div>Tier</div><div class="c5">Status</div></div>
 <div id="list"></div>
-<div class="pager"><button id="prev">Prev</button><span id="pg" class="note"></span><button id="next">Next</button></div>
+<div class="pager" style="margin:10px 0 0"><button id="prev">Prev</button><span id="pg" class="note"></span><button id="next">Next</button></div>
+</div></div></section>
+
+<!-- 9 MAP -->
+<section id="s-map" data-name="Map" class="pad"><div class="in-w">
+<p class="lab rv"><b>07</b>Map</p>
+<h2 class="mid mk"><span class="ln"><span>Where they are<span class="red">.</span></span></span></h2>
+<p class="note rv" style="max-width:820px">Shows the leads matching your current filters (up to 2,500 points; red = Prime, white = Qualified, grey = Watch). Map tiles from OpenStreetMap contributors.</p>
+<div class="rv"><button id="mapbtn" class="red" style="margin-top:12px">Load map</button><div id="map" style="display:none;margin-top:14px"></div></div>
 </div></section>
 
-<section id="map-sec"><div class="wrap"><p class="label">03 / Map</p><h2>Where they are.</h2>
-<p class="note">Shows the leads matching your current filters (up to 2,500 points; red = Prime, white = Qualified, grey = Watch). Map tiles from OpenStreetMap contributors.</p>
-<button id="mapbtn" class="red">Load map</button><div id="map" style="display:none;margin-top:14px"></div></div></section>
-
-<section id="score"><div class="wrap"><p class="label">04 / Tool</p><h2>Score a business.</h2>
-<p class="sub" style="margin-top:0">Apply the same rules by hand to any business you come across. Answer from what you can see publicly; use "Unclear" when you cannot tell.</p>
-<div class="two sc-grid" style="margin-top:20px"><div><h3>Floor (all must hold)</h3><div id="fl"></div><h3 style="margin-top:22px">Two signals (at least one)</h3><div id="sg"></div></div>
+<!-- 10 SCORE -->
+<section id="s-score" data-name="Score a business" class="pad"><div class="in-w">
+<p class="lab rv"><b>08</b>Tool</p>
+<h2 class="mid mk"><span class="ln"><span>Score a business<span class="red">.</span></span></span></h2>
+<p class="lead rv" style="font-size:16px;margin-bottom:10px">Apply the same rules by hand to any business you come across. Answer from what you can see publicly; use "Unclear" when you cannot tell.</p>
+<div class="two sc-grid rv" style="margin-top:20px"><div><h3>Floor (all must hold)</h3><div id="fl"></div><h3 style="margin-top:22px">Two signals (at least one)</h3><div id="sg"></div></div>
 <div><h3>Two-of-Three test</h3><div id="ts"></div><div id="res"></div></div></div></div></section>
 
-<section id="how"><div class="wrap"><p class="label">05 / Method</p><h2>How this was built.</h2>
-<p class="sub" style="margin:-6px 0 24px">Five automated steps, then a review of the results before anything goes out. Numbers below are from the actual run.</p>
-<div class="steps" id="steps"></div>
-<div class="two" style="margin-top:36px">
-<div><p class="label">Automated</p><ul class="bul"><li>Finding businesses, removing chains and duplicates</li><li>Reading each homepage for signals</li><li>Scoring, tiering and writing the why-it-fits, angle and first-call question</li></ul>
-<p class="label" style="margin-top:24px">A person confirms</p><ul class="bul"><li><b>Growth goals</b>: confirmed on the first call, never assumed</li><li>A review of top leads before outreach (chains, group-owned or mismatched websites)</li><li>That the business is registered, has revenue and a reachable decision-maker</li></ul></div>
-<div><p class="label">Honest limitations</p><ul class="bul"><li>Website signals are indicators, not proof. An ad pixel is not a budget, and "luxury" is a word, not a price. Revenue, registration and the decision-maker are confirmed by a person</li><li>OpenStreetMap only holds businesses someone has mapped, so coverage is uneven by area</li><li>Event production companies are barely listed in OpenStreetMap, so live-event leads here are venues, hotels and hospitality. A second source (Companies House, event directories) would fill this gap</li><li>Some chains and mismatched records will still get through; that is why the review step exists</li></ul>
-<p class="label" style="margin-top:24px">Re-run any time</p><p>The same pipeline can be pointed at another market, such as Miami, with the same rules and sectors, plus a local chain list and a check of how well that area is mapped.</p></div></div>
-<div id="runmeta" class="note" style="margin-top:20px"></div></div></section>
-
-<footer><div class="wrap"><p><b>An independent sample prepared by Karam Binning, December 2026. Not affiliated with or endorsed by Sirak Studios.</b></p>
+<!-- 11 LIMITS + END -->
+<section id="s-end" data-name="Limits" class="pad"><div class="in-w">
+<p class="lab rv"><b>09</b>Honest limitations</p>
+<h2 class="mid mk"><span class="ln"><span>What it can't tell you<span class="red">.</span></span></span></h2>
+<div class="three">
+<div class="rv"><p class="lab" style="margin-bottom:8px">Automated</p><ul class="bul"><li>Finding businesses, removing chains and duplicates</li><li>Reading each homepage for signals</li><li>Scoring, tiering and writing the why-it-fits, angle and first-call question</li></ul>
+<p class="lab" style="margin:22px 0 8px">A person confirms</p><ul class="bul"><li><b>Growth goals</b>: confirmed on the first call, never assumed</li><li>A review of top leads before outreach (chains, group-owned or mismatched websites)</li><li>That the business is registered, has revenue and a reachable decision-maker</li></ul></div>
+<div class="rv" style="--d:1"><p class="lab" style="margin-bottom:8px">Limitations</p><ul class="bul" style="font-size:14px"><li>Website signals are indicators, not proof. An ad pixel is not a budget, and "luxury" is a word, not a price. Revenue, registration and the decision-maker are confirmed by a person</li><li>OpenStreetMap only holds businesses someone has mapped, so coverage is uneven by area</li><li>Event production companies are barely listed in OpenStreetMap, so live-event leads here are venues, hotels and hospitality. A second source (Companies House, event directories) would fill this gap</li><li>Some chains and mismatched records will still get through; that is why the review step exists</li></ul></div>
+<div class="rv" style="--d:2"><p class="lab" style="margin-bottom:8px">Re-run any time</p><p style="font-size:15px;color:#d0d0d0">The same pipeline can be pointed at another market, such as Miami, with the same rules and sectors, plus a local chain list and a check of how well that area is mapped.</p></div>
+</div>
+<div class="end-foot rv"><p><b>An independent sample prepared by Karam Binning, December 2026. Not affiliated with or endorsed by Sirak Studios.</b></p>
 <p>Prepared by Karam Binning &middot; karambinning.github.io/portfolio</p>
-<p class="note">Business data from OpenStreetMap contributors (ODbL) and each business's own public website. Company-level information only; no personal contact details are collected.</p></div></footer>
+<p class="note">Business data from OpenStreetMap contributors (ODbL) and each business's own public website. Company-level information only; no personal contact details are collected.</p></div>
+</div></section>
+
+</main>
 
 <div class="drawer" id="drawer"><div class="panel" id="panel"></div></div>
 
 <script src="leads.js"></script>
 <script>
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const goExplore=()=>document.getElementById('explore').scrollIntoView({behavior:RM?'auto':'smooth'});
+let HDIST=0;
+function countUp(el,dur){dur=dur||1700;const to=+el.dataset.n||0;if(RM){el.textContent=to.toLocaleString();return}const t0=performance.now();(function f(t){const p=clamp((t-t0)/dur);el.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(f)})(t0)}
+function buildPrime(){
+  const P=IDX.filter(l=>l.tier==='Prime').sort((a,b)=>b.score-a.score);
+  $('#ptrack').innerHTML=P.map((l,i)=>'<article class="pc" role="button" tabindex="0" data-id="'+l.id+'"><div class="pcn">'+String(i+1).padStart(2,'0')+' / '+String(P.length).padStart(2,'0')+'</div><div class="pcs">'+l.score+'<small>/100</small></div><h3>'+esc(l.name)+'</h3><p class="pcm">'+esc(l.sector)+' &middot; '+esc(l.city)+', '+esc(l.region)+'</p><p class="pcw" id="pw'+l.id+'">Reading evidence...</p><div class="pca" id="pa'+l.id+'">'+esc(l.angle)+'</div><div class="pcg">Open the evidence &rarr;</div></article>').join('')
+   +'<article class="pc end" role="button" tabindex="0" data-go="1"><h3>Explore all '+IDX.length.toLocaleString()+' leads</h3><div class="pcg">Filter, search, export &darr;</div></article>';
+  const ch=[...new Set(P.map(l=>Math.floor(l.id/ST.chunk)))];
+  ch.forEach(n=>loadChunk(n).then(d=>{P.filter(l=>Math.floor(l.id/ST.chunk)===n).forEach(l=>{const x=d[l.id];if(!x)return;$('#pw'+l.id).textContent=x.why;$('#pa'+l.id).innerHTML='<b>'+esc(x.angle)+'.</b> '+esc(x.why_angle)})}).catch(()=>{$$('.pcw').forEach(e=>{if(e.textContent==='Reading evidence...')e.textContent='Open the lead for the evidence.'})}));
+  const act=e=>{const c=e.target.closest('.pc');if(!c)return;if(c.dataset.go)goExplore();else openLead(+c.dataset.id)};
+  $('#ptrack').addEventListener('click',act);$('#ptrack').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(e)}});
+  $('#bandA').innerHTML='Prime<i class="sep"></i>'.repeat(10);
+  $('#bandB').innerHTML=Array(4).fill(P.map(l=>'<button data-id="'+l.id+'">'+esc(l.name)+'</button>').join('<span class="sp">/</span>')).join('<span class="sp">/</span>');
+  $('#bandB').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openLead(+b.dataset.id)});
+}
+function motion(){
+  if(IDX.length&&ST.chunk)buildPrime();
+  const wEl=$('#words'),hl=(wEl.dataset.hl||'').split(',');
+  wEl.innerHTML=wEl.textContent.trim().split(/\s+/).map(w=>'<span'+(hl.includes(w.toLowerCase().replace(/[^a-z-]/g,''))?' class="hl"':'')+'>'+esc(w)+'</span>').join(' ');
+  const W=$$('#words span');let wc=-1;
+  const gapEl=$('#gapraw'),gapB=$$('#gapb div'),raw=ST.raw||0;
+  const steps=$$('.pstep'),rail=$$('#rail i'),SECS=$$('main>section[data-name]');
+  let stepI=-1,curSec=null,tick=false;
+  const hero=$('#hero'),h1=$('#h1'),title=$('#s-title'),prog=$('#prog'),secname=$('#secname'),secpct=$('#secpct'),totop=$('#totop');
+  const pp=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-innerHeight))};
+  const sizeH=()=>{const tr=$('#ptrack'),w=$('#hwrap');if(RM){w.style.height='';return}HDIST=Math.max(0,tr.scrollWidth-innerWidth);w.style.height=(innerHeight+HDIST)+'px'};
+  const ease=x=>1-Math.pow(1-x,3);
+  function update(){
+    tick=false;const vh=innerHeight,y=scrollY,H=document.documentElement.scrollHeight-vh,pct=H>0?clamp(y/H):0;
+    prog.style.transform='scaleX('+pct+')';secpct.textContent=Math.round(pct*100)+'%';totop.classList.toggle('show',y>vh*1.2);
+    let cur=SECS[0];SECS.forEach(s=>{if(s.getBoundingClientRect().top<vh*.5)cur=s});if(cur!==curSec){curSec=cur;secname.textContent=cur.dataset.name}
+    if(RM)return;
+    const hp=clamp(y/vh);hero.style.transform='translate3d(0,'+(-hp*12)+'vh,0)';hero.style.opacity=String(1-hp*1.1);h1.style.transform='scale('+(1+hp*.16)+')';title.style.visibility=y>vh*1.3?'hidden':'visible';
+    const sp=pp($('#stmt')),n=Math.round(clamp(sp/.8)*W.length);if(n!==wc){W.forEach((w,i)=>w.classList.toggle('on',i<n));wc=n}
+    const gp=pp($('#gap'));gapEl.textContent=Math.round(raw*ease(clamp(gp/.55))).toLocaleString();gapB.forEach((b,i)=>b.classList.toggle('on',gp>.3+.2*i));
+    const pr=pp($('#pipe')),idx=Math.min(steps.length-1,Math.floor(pr*steps.length));
+    if(idx!==stepI){stepI=idx;steps.forEach((s,i)=>{s.classList.toggle('on',i===idx);s.classList.toggle('past',i<idx)})}
+    rail.forEach((r,i)=>r.style.setProperty('--f',clamp(pr*steps.length-i)));
+    $('#ptrack').style.transform='translate3d('+(-pp($('#hwrap'))*HDIST)+'px,0,0)';
+    const b=$('#s-band').getBoundingClientRect(),s=(vh-b.top)*.9;$('#bandA').style.transform='translate3d('+(-s)+'px,0,0)';$('#bandB').style.transform='translate3d(calc(-75% + '+s+'px),0,0)';
+  }
+  const onScroll=()=>{if(!tick){tick=true;requestAnimationFrame(update)}};
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',()=>{sizeH();onScroll()});
+  addEventListener('load',()=>{sizeH();update()});
+  if(RM){steps.forEach(s=>s.classList.add('on'));W.forEach(w=>w.classList.add('on'));gapB.forEach(b=>b.classList.add('on'));gapEl.textContent=raw.toLocaleString()}
+  const els=$$('.rv,.mk'),show=e=>{e.classList.add('in');e.querySelectorAll('[data-n]').forEach(n=>countUp(n))};
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){show(en.target);io.unobserve(en.target)}}),{rootMargin:'0px 0px -10% 0px',threshold:.08});els.forEach(e=>io.observe(e))}else els.forEach(show);
+  sizeH();update();
+}
+
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let IDX=[],ST={},F=[],page=0,PER=50,tier='',sigs=new Set();
@@ -139,9 +362,10 @@ function init(){
 function cnt(k){const m={};IDX.forEach(l=>{const v=l[k];m[v]=(m[v]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
 function dash(){
   const T=cnt('tier');const g=n=>(T.find(x=>x[0]===n)||[0,0])[1];
-  $('#tiercards').innerHTML='<div class="card"><div class="n">'+(g('Prime')+g('Qualified')).toLocaleString()+'</div><div class="k">Worth contacting (from '+IDX.length.toLocaleString()+' scored)</div></div>'+['Prime','Qualified','Watch'].map(n=>'<div class="card t" data-t="'+n+'"><div class="n">'+g(n).toLocaleString()+'</div><div class="k">'+n+'</div></div>').join('')+'<div class="card"><div class="n">'+(ST.raw||0).toLocaleString()+'</div><div class="k">Raw OSM records</div></div>';
-  $$('.card.t').forEach(c=>c.onclick=()=>{tier=tier===c.dataset.t?'':c.dataset.t;apply();document.getElementById('tierchips').scrollIntoView({behavior:'smooth'})});
-  const bars=(el,arr,sel)=>{const mx=arr[0]?arr[0][1]:1;$(el).innerHTML=arr.slice(0,14).map(([k,v])=>'<div class="bar" data-k="'+esc(k)+'"><div class="nm">'+esc(k)+'</div><div class="tr"><div class="fl" style="width:'+(v/mx*100)+'%"></div></div><div class="v">'+v.toLocaleString()+'</div></div>').join('');$$(el+' .bar').forEach(b=>b.onclick=()=>{$(sel).value=b.dataset.k;if(sel==='#freg'||sel==='#fsec')cityOpts();apply();document.getElementById('tierchips').scrollIntoView({behavior:'smooth'})})};
+  const C=[[g('Prime')+g('Qualified'),'Worth contacting (Prime + Qualified)','hero',''],[g('Prime'),'Prime','t','Prime'],[g('Qualified'),'Qualified','t','Qualified'],[IDX.length,'Scored leads','',''],[ST.raw||0,'Raw OSM records','','']];
+  $('#tiercards').innerHTML=C.map(c=>'<div class="card '+c[2]+'"'+(c[3]?' data-t="'+c[3]+'"':'')+'><div class="n" data-n="'+c[0]+'">'+c[0].toLocaleString()+'</div><div class="k">'+c[1]+'</div></div>').join('');
+  $$('.card.t').forEach(c=>c.onclick=()=>{tier=tier===c.dataset.t?'':c.dataset.t;apply();goExplore()});
+  const bars=(el,arr,sel)=>{const mx=arr[0]?arr[0][1]:1;$(el).innerHTML=arr.slice(0,14).map(([k,v],i)=>'<div class="bar" style="--i:'+i+'" data-k="'+esc(k)+'"><div class="nm">'+esc(k)+'</div><div class="tr"><div class="fl" style="width:'+(v/mx*100)+'%"></div></div><div class="v">'+v.toLocaleString()+'</div></div>').join('');$$(el+' .bar').forEach(b=>b.onclick=()=>{$(sel).value=b.dataset.k;if(sel==='#freg'||sel==='#fsec')cityOpts();apply();goExplore()})};
   bars('#bsec',cnt('sector'),'#fsec');bars('#breg',cnt('region'),'#freg');
 }
 function opts(sel,first,arr){$(sel).innerHTML='<option value="">'+first+'</option>'+arr.map(([k,v])=>'<option value="'+esc(k)+'">'+esc(k)+' ('+v+')</option>').join('')}
@@ -164,14 +388,14 @@ function apply(){
   const q=$('#q').value.trim().toLowerCase(),s=$('#fsec').value,r=$('#freg').value,c=$('#fcity').value,st=$('#fsta').value,an=$('#fang').value,so=$('#sort').value;
   F=IDX.filter(l=>(!tier||l.tier===tier)&&(!s||l.sector===s)&&(!r||l.region===r)&&(!c||l.city===c)&&(!an||l.angle===an)&&(!st||stOf(l)===st)&&(!q||(l.name+' '+l.city+' '+l.domain).toLowerCase().includes(q))&&[...sigs].every(k=>k==='young'?(l.year&&YR-l.year>=1&&YR-l.year<=5):l[k]));
   if(so==='name')F.sort((a,b)=>a.name.localeCompare(b.name));else if(so==='city')F.sort((a,b)=>a.city.localeCompare(b.city));else if(so==='year')F.sort((a,b)=>(b.year||0)-(a.year||0));else{const o={Prime:0,Qualified:1,Watch:2};F.sort((a,b)=>(o[a.tier]-o[b.tier])||(b.score-a.score))}
-  page=0;render();if(window.mapObj)drawMap();
+  page=0;render();$('#list').scrollTop=0;if(window.mapObj)drawMap();
 }
 function render(scroll){
   const pages=Math.max(1,Math.ceil(F.length/PER));page=Math.min(page,pages-1);
   $('#count').textContent=F.length.toLocaleString()+' leads match';$('#pg').textContent='Page '+(page+1)+' of '+pages;
   $('#list').innerHTML=F.slice(page*PER,(page+1)*PER).map(l=>'<div class="row" data-i="'+l.id+'"><div class="sc">'+l.score+'</div><div style="min-width:0"><div class="nmx">'+esc(l.name)+'</div><div class="sm">'+esc(l.domain)+'</div></div><div class="c3" style="min-width:0"><div class="sm">'+esc(l.sector)+'</div><div class="sm">'+esc(l.city)+', '+esc(l.region)+'</div></div><div><span class="tier '+l.tier+'">'+l.tier+'</span><div class="dots" title="Growth / High end / Marketing" style="margin-top:6px"><i class="'+(l.g?'on':'')+'"></i><i class="'+(l.p?'on':'')+'"></i><i class="'+(l.m?'on':'')+'"></i></div></div><div class="c5 sm">'+esc(stOf(l))+'</div></div>').join('')||'<p class="note" style="padding:20px">No leads match these filters.</p>';
   $$('.row[data-i]').forEach(r=>r.onclick=()=>openLead(+r.dataset.i));
-  if(scroll)document.getElementById('tierchips').scrollIntoView();
+  if(scroll)$('#list').scrollTop=0;
 }
 const chunks={};
 function loadChunk(n){if(!chunks[n])chunks[n]=new Promise((res,rej)=>{if(window.DET&&DET[n])return res(DET[n]);const s=document.createElement('script');s.src='data/detail/d'+n+'.js';s.onload=()=>res(DET[n]);s.onerror=()=>rej(new Error('detail chunk missing'));document.head.appendChild(s)});return chunks[n]}
@@ -237,10 +461,9 @@ function how(){
    ['4','Score','Two-of-Three test applied. Tiered Prime, Qualified or Watch, plus a 0-100 fit score.',n(T.Prime)+' / '+n(T.Qualified)+' / '+n(T.Watch),'Prime / Qualified / Watch'],
    ['5','Review','Top results checked: chains, group-owned sites, and websites that no longer match the business (or have been taken over by spam) removed.',n(ST.manual_removed),'removed on review'],
    ['6','Act','Why-it-fits, Sirak service angle and a first-call question for each lead. Pipeline tracking and CSV export.',n((T.Prime||0)+(T.Qualified||0)),'worth contacting now']];
-  $('#steps').innerHTML=S.map(s=>'<div class="step"><div class="no">'+s[0]+'</div><h3>'+s[1]+'.</h3><p>'+s[2]+'</p><div class="big">'+s[3]+'</div><div class="note">'+s[4]+'</div></div>').join('');
+  $('#steps').innerHTML=S.map(s=>'<div class="pstep"><div class="no">0'+s[0]+'</div><div class="pb"><h3>'+s[1]+'.</h3><p>'+s[2]+'</p><div class="bigv">'+s[3]+'</div><div class="note">'+s[4]+'</div></div></div>').join('');$('#rail').innerHTML=S.map(()=>'<i></i>').join('');
   const f=ST.floor_removed||{};
   $('#runmeta').innerHTML='Run date: '+esc(ST.run_date||'n/a')+' &middot; Dropped at floor: '+Object.entries(f).map(([k,v])=>esc(k.replace(/_/g,' '))+' '+n(v)).join(', ')+' &middot; Dead, parked or unreachable sites: '+n((ST.dead||0)+(ST.unreachable||0))+' &middot; Scanned but no signal at all (not listed): '+n(ST.no_signal_dropped)+' &middot; Removed on review: '+n(ST.manual_removed);
 }
-const secs=['leads','map-sec','score','how'];addEventListener('scroll',()=>{let c='leads';secs.forEach(s=>{if(document.getElementById(s).getBoundingClientRect().top<120)c=s});$$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+c))},{passive:true});
-init();
+init();motion();
 </script></body></html>
